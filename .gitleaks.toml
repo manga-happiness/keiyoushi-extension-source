@@ -8,3 +8,15 @@ useDefault = true
 [[allowlists]]
 description = "Synthetic reading API key of the unit tests (src/all/mangahappiness/test/.../TestServer.kt)"
 regexes = ['''^mhk_test-key-for-unit-tests-only-000000000000$''']
+
+[[allowlists]]
+description = "Keiyoushi revision pinned in upstream.properties, cited by the SPDX headers of the adapted files"
+regexes = ['''^f8f1cfa97451f0920ede37d9c9e092fc859abe65$''']
+
+[[allowlists]]
+description = "Firestore listen cursor (a base64 protobuf timestamp) of the core test fixture, adapted from Keiyoushi (core/src/test/resources/firestore/listen_backchannel.txt)"
+regexes = ['''^CgkIr7ycsomxmAM=$''']
+
+[[allowlists]]
+description = "XOR key of the core unit test, adapted from Keiyoushi (core/src/test/kotlin/keiyoushi/utils/XorTest.kt)"
+regexes = ['''^secret_key_12345$''']
