@@ -7,7 +7,7 @@ plugins {
 keiyoushi {
     name = "Manga Happiness"
     // Raise it for every change to what the extension ships; publication refuses a changed build under the same code
-    versionCode = 2
+    versionCode = 3
     // A server library may hold NSFW works
     contentWarning = ContentWarning.MIXED
 

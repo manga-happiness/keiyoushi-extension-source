@@ -43,12 +43,18 @@ class ReadingApiClient(
     val address: ServerAddress,
 ) {
 
-    /** One page of the library: everything when [query] is blank, else the works whose title contains it. */
+    /**
+     * One page of the library works that have a chapter downloaded on the server: every such work when [query] is
+     * blank, else those whose title contains it. A server from before the `downloaded` filter ignores it and lists
+     * every work.
+     */
     suspend fun works(page: Int, query: String): MangaPageDto {
         val text = query.trim()
         if (text.length > MAX_QUERY_LENGTH) throw ReadingApiException(ReadingApiException.QUERY_TOO_LONG)
         val url = Route.WORKS.url(address.apiBase).newBuilder()
             .apply { if (text.isNotEmpty()) addQueryParameter("q", text) }
+            // Works without a downloaded chapter would open to an empty chapter list
+            .addQueryParameter("downloaded", "true")
             .addQueryParameter("page", page.toString())
             .addQueryParameter("size", PAGE_SIZE.toString())
             .build()

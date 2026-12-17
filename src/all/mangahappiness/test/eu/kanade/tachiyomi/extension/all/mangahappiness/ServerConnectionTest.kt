@@ -117,7 +117,7 @@ class ServerConnectionTest {
         }
         test.error(400, "INVALID_REQUEST")
         val invalid = assertThrows(ReadingApiException::class.java) { runBlocking { test.api.works(3, "x") } }
-        assertEquals("The server refused the request GET /manga/api/reading/v1/manga?q=x&page=3&size=50.", invalid.message)
+        assertEquals("The server refused the request GET /manga/api/reading/v1/manga?q=x&downloaded=true&page=3&size=50.", invalid.message)
     }
 
     @Test

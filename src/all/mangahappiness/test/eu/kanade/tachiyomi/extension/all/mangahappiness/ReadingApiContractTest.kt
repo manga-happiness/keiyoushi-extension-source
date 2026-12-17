@@ -25,7 +25,7 @@ import org.junit.Test
 
 /**
  * Checks the client against a copy of the reading API v1 contract, taken from the Manga Happiness repository at
- * commit a252d847cdb79c2f8d22a462afabda198f0229d8 (backend/server/src/main/resources/reading-api/v1/openapi.json).
+ * commit 99620b6fa06d3748bd20c16eaa378857eea0fd7a (backend/server/src/main/resources/reading-api/v1/openapi.json).
  * Refresh the copy when the API grows, and keep this commit in step.
  */
 class ReadingApiContractTest {
@@ -67,8 +67,9 @@ class ReadingApiContractTest {
         val parameters = openApi.at("paths", "/manga", "get")["parameters"]!!.jsonArray.associate {
             it.jsonObject["name"]!!.jsonPrimitive.content to it.jsonObject["schema"]!!.jsonObject
         }
-        assertEquals(setOf("q", "page", "size"), parameters.keys)
+        assertEquals(setOf("q", "downloaded", "page", "size"), parameters.keys)
         assertTrue(parameters["size"]!!["maximum"]!!.jsonPrimitive.content.toInt() >= ReadingApiClient.PAGE_SIZE)
+        assertEquals("boolean", parameters["downloaded"]!!["type"]!!.jsonPrimitive.content)
     }
 
     private fun contractProblems(contract: JsonObject): List<String> {

@@ -17,7 +17,7 @@ class LibraryBrowsingTest {
         val result = runBlocking { test.api.works(2, "") }.toMangasPage(test.api::resolve, hideNsfw = true)
         val request = test.take()
         assertEquals("/manga/api/reading/v1/manga", request.url.encodedPath)
-        assertEquals("page=2&size=50", request.url.encodedQuery)
+        assertEquals("downloaded=true&page=2&size=50", request.url.encodedQuery)
         assertEquals(listOf("b", "a"), result.mangas.map { it.url })
         assertEquals(listOf("Work b", "Work a"), result.mangas.map { it.title })
         assertTrue(result.hasNextPage)
@@ -27,7 +27,7 @@ class LibraryBrowsingTest {
     fun `search by title`() = TestServer().use { test ->
         test.json(page(listOf(summary("op", "One Piece"))))
         runBlocking { test.api.works(1, "  one piece ") }
-        assertEquals("q=one%20piece&page=1&size=50", test.take().url.encodedQuery)
+        assertEquals("q=one%20piece&downloaded=true&page=1&size=50", test.take().url.encodedQuery)
     }
 
     @Test

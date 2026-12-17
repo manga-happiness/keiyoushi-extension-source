@@ -10,7 +10,8 @@ infrastructure is adapted from Keiyoushi extensions-source at the revision in
 - The extension only reads: it sends `GET` requests under `/api/reading/v1/` and
   nothing else. It never records progress, admits downloads, reads online through
   the server's runner, tracks reading or calls any other server route. It shows the
-  key owner's personal library and only the chapters downloaded on the server.
+  key owner's personal library works that have chapters downloaded on the server (`downloaded=true` on every list
+  and search request) and only those chapters.
 - There is no "latest" list and no filter. Hiding NSFW works filters only the page
   the server returned, never queries again, and starts on.
 - Errors are failures with their own message per API `code`; never return an empty

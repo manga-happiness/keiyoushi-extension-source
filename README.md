@@ -4,8 +4,8 @@ An extension for [Komikku](https://github.com/komikku-app/komikku) and
 [Mihon](https://github.com/mihonapp/mihon) that reads the library of your own
 [Manga Happiness](https://github.com/manga-happiness/manga-happiness) server through its reading API.
 
-It only reads. It shows the works of your personal library on the server and only the chapters
-already downloaded there. It never records reading progress, downloads chapters on the server or
+It only reads. It shows the works of your personal library on the server that have chapters
+downloaded there, and only those chapters. It never records reading progress, downloads chapters on the server or
 reads online through the server.
 
 ## Requirements
@@ -37,7 +37,8 @@ Open the settings of the Manga Happiness source in the app:
 
 ## Good to know
 
-- Only chapters downloaded on the server appear. Download them in Manga Happiness first.
+- Only works with chapters downloaded on the server appear, and only those chapters. Download them in Manga
+  Happiness first. A server from before the reading API's `downloaded` filter lists every work of the library.
 - Use `https` whenever the server is reachable from outside your home network: over plain `http`
   anyone on the network path can read the API key.
 - The key is saved in the app's private source settings. App backups leave it out unless you choose
