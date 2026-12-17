@@ -12,13 +12,13 @@
         "name": "Manga Happiness",
         "packageName": "eu.kanade.tachiyomi.extension.all.mangahappiness",
         "resources": {
-          "apkUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.2/tachiyomi-all.mangahappiness-v1.6.2.apk",
+          "apkUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.3/tachiyomi-all.mangahappiness-v1.6.3.apk",
           "iconUrl": "https://raw.githubusercontent.com/manga-happiness/keiyoushi-extension-source/repo/icon/eu.kanade.tachiyomi.extension.all.mangahappiness.png",
-          "jarUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.2/tachiyomi-all.mangahappiness-v1.6.2.jar"
+          "jarUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.3/tachiyomi-all.mangahappiness-v1.6.3.jar"
         },
         "extensionLib": "1.6",
-        "versionCode": "106002",
-        "versionName": "1.6.2",
+        "versionCode": "106003",
+        "versionName": "1.6.3",
         "contentWarning": "CONTENT_WARNING_MIXED",
         "sources": [
           {
