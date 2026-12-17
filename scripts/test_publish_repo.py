@@ -165,6 +165,9 @@ class CheckSignatureTest(unittest.TestCase):
         )
         check_signature.check(output, FINGERPRINT)
 
+    def test_scheme_prefixed_signer_lines_are_read(self):
+        check_signature.check(f"V2 Signer: certificate DN: CN=Someone\nV2 Signer: certificate SHA-256 digest: {FINGERPRINT}\n", FINGERPRINT)
+
     def test_output_without_signers_is_refused(self):
         with self.assertRaisesRegex(PublishError, "no signer"):
             check_signature.check("DOES NOT VERIFY\n", FINGERPRINT)
