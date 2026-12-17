@@ -1,0 +1,127 @@
+name: Publish
+
+# Called by the Checks workflow after every check of a push to master passed. A manual run only simulates: it builds
+# and checks the signed release and assembles the store, and publishes nothing.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Release and store
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' || github.ref != 'refs/heads/master' }}
+      INFO: src/all/mangahappiness/build/keiyoushi-source-info.json
+      APK_DIR: src/all/mangahappiness/build/outputs/apk/release
+      JAR_DIR: src/all/mangahappiness/build/outputs/jar/release
+      ICON: src/all/mangahappiness/res/mipmap-xxxhdpi/ic_launcher.png
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: 25
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - name: Restore the signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::The SIGNING_KEY secret is not set"
+            exit 1
+          fi
+          printf '%s' "$SIGNING_KEY" | base64 -d > signingkey.jks
+      - name: Build the signed release
+        env:
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: bash ./gradlew :src:all:mangahappiness:assembleRelease
+      - name: Remove the signing key
+        if: always()
+        run: rm -f signingkey.jks
+
+      - name: Check the publishing certificate
+        run: |
+          apk=$(find "$APK_DIR" -name '*.apk')
+          python3 -I scripts/check_signature.py "$apk"
+
+      - name: Check out the store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          if git -c http.extraheader="AUTHORIZATION: basic $auth" ls-remote --exit-code --heads "$remote" repo > /dev/null; then
+            git -c http.extraheader="AUTHORIZATION: basic $auth" clone --quiet --depth 1 --branch repo "$remote" store
+          else
+            git init --quiet -b repo store
+            git -C store remote add origin "$remote"
+          fi
+
+      - name: Plan
+        id: plan
+        run: |
+          plan=$(python3 -I scripts/publish_repo.py plan --info "$INFO" --store store)
+          echo "$plan"
+          echo "action=$(jq -r .action <<< "$plan")" >> "$GITHUB_OUTPUT"
+          echo "tag=$(jq -r '.tag // empty' <<< "$plan")" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble the store
+        if: steps.plan.outputs.action == 'publish'
+        run: |
+          python3 -I scripts/publish_repo.py write --info "$INFO" --store store --repository "$GITHUB_REPOSITORY" \
+            --apk "$(find "$APK_DIR" -name '*.apk')" --jar "$(find "$JAR_DIR" -name '*.jar')" --icon "$ICON"
+
+      - name: Show the simulated release and store
+        if: env.DRY_RUN == 'true'
+        run: |
+          echo "Release ${{ steps.plan.outputs.tag }} would hold:"
+          find "$APK_DIR" -name '*.apk'
+          find "$JAR_DIR" -name '*.jar'
+          echo "LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt"
+          ls -l store
+          if [ -f store/index.json ]; then cat store/index.json; fi
+
+      # The release comes first: the store only ever points to files that exist, and a tag is never published twice
+      - name: Create the release
+        if: steps.plan.outputs.action == 'publish' && env.DRY_RUN == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Manga Happiness $TAG" --notes "Manga Happiness extension $TAG for Komikku and Mihon." \
+            "$(find "$APK_DIR" -name '*.apk')" "$(find "$JAR_DIR" -name '*.jar')" \
+            LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt
+
+      - name: Publish the store
+        if: steps.plan.outputs.action == 'publish' && env.DRY_RUN == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          cd store
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "chore: publish $TAG"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push --quiet origin repo

@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  # A newer push replaces a run in progress, except on master, where a run may be publishing
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  static:
+    name: Secrets, provenance and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The pinned gitleaks build, verified by its published SHA-256; findings are redacted in the log.
+      - name: Secret scan
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 .
+      - name: Provenance of the files adapted from Keiyoushi
+        run: python3 -I scripts/provenance.py
+      - name: Script tests
+        run: python3 -I -m unittest discover -s scripts -p "test_*.py"
+
+  gradle:
+    name: Style, tests and release build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: 25
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # CI=true, set by GitHub Actions, makes the build check the style instead of rewriting it
+      - name: Style, unit tests, provenance and the release build signed with the debug key
+        run: bash ./gradlew spotlessCheck check assembleRelease
+      - name: Ensure checks did not rewrite tracked files
+        run: git diff --exit-code
+
+  publish:
+    name: Publish
+    needs: [static, gradle]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/publish.yml
+    secrets: inherit

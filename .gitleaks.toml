@@ -1,0 +1,10 @@
+# Reviewed exceptions of the secret scan (`gitleaks git` in CI). Every entry is one exact value that is public on
+# purpose; add one only after reviewing it.
+title = "Manga Happiness extension secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic reading API key of the unit tests (src/all/mangahappiness/test/.../TestServer.kt)"
+regexes = ['''^mhk_test-key-for-unit-tests-only-000000000000$''']
