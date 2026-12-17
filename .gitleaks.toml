@@ -20,3 +20,7 @@ regexes = ['''^CgkIr7ycsomxmAM=$''']
 [[allowlists]]
 description = "XOR key of the core unit test, adapted from Keiyoushi (core/src/test/kotlin/keiyoushi/utils/XorTest.kt)"
 regexes = ['''^secret_key_12345$''']
+
+[[allowlists]]
+description = "SHA-256 fingerprint of the publishing certificate, public by design (publish.properties and signingKey of the store index on the repo branch)"
+regexes = ['''^7f1f88d99d6d9fd87d68983cf8e8310b6534738c7979666f5ac5eb8819a820b4$''']
