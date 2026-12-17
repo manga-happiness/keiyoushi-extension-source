@@ -158,6 +158,13 @@ class CheckSignatureTest(unittest.TestCase):
         with self.assertRaisesRegex(PublishError, "not by the publishing certificate"):
             check_signature.check(self.OUTPUT.format(digest="cd" * 32), FINGERPRINT)
 
+    def test_v31_signer_lines_are_read(self):
+        output = (
+            f"Signer (minSdkVersion=24, maxSdkVersion=32) certificate SHA-256 digest: {FINGERPRINT}\n"
+            f"Signer (minSdkVersion=33, maxSdkVersion=2147483647) certificate SHA-256 digest: {FINGERPRINT.upper()}\n"
+        )
+        check_signature.check(output, FINGERPRINT)
+
     def test_output_without_signers_is_refused(self):
         with self.assertRaisesRegex(PublishError, "no signer"):
             check_signature.check("DOES NOT VERIFY\n", FINGERPRINT)

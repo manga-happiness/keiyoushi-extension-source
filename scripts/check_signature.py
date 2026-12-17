@@ -16,17 +16,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from publish_repo import PublishError, signing_fingerprint  # noqa: E402
 
-DIGEST = re.compile(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F:]+)\s*$", re.MULTILINE)
+# "Signer #1 certificate ..." in most versions, "Signer (minSdkVersion=…, maxSdkVersion=…) certificate ..." for the
+# signers of a v3.1 scheme; source stamps are not signers of the APK.
+DIGEST = re.compile(r"^Signer\b[^\n]*? certificate SHA-256 digest: ([0-9a-fA-F:]+)\s*$", re.MULTILINE)
 
 
 def signer_digests(output: str) -> list[str]:
-    return [digest.replace(":", "").lower() for digest in DIGEST.findall(output)]
+    """The distinct signer certificate digests, in the order apksigner prints them."""
+    digests = [digest.replace(":", "").lower() for digest in DIGEST.findall(output)]
+    return list(dict.fromkeys(digests))
 
 
 def check(output: str, expected: str) -> None:
     digests = signer_digests(output)
     if not digests:
-        raise PublishError("apksigner printed no signer certificate")
+        # The output holds only public certificate details, so show it to tell why nothing matched
+        raise PublishError(f"apksigner printed no signer certificate:\n{output.strip()}")
     if digests != [expected]:
         raise PublishError(f"the APK is signed by {', '.join(digests)}, not by the publishing certificate {expected}")
 
