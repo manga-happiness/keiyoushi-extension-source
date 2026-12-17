@@ -1,0 +1,35 @@
+{
+  "name": "Manga Happiness",
+  "badgeLabel": "MH",
+  "signingKey": "7f1f88d99d6d9fd87d68983cf8e8310b6534738c7979666f5ac5eb8819a820b4",
+  "contact": {
+    "website": "https://github.com/manga-happiness/keiyoushi-extension-source"
+  },
+  "iconUrl": "https://raw.githubusercontent.com/manga-happiness/keiyoushi-extension-source/repo/icon/eu.kanade.tachiyomi.extension.all.mangahappiness.png",
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "Manga Happiness",
+        "packageName": "eu.kanade.tachiyomi.extension.all.mangahappiness",
+        "resources": {
+          "apkUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.1/tachiyomi-all.mangahappiness-v1.6.1.apk",
+          "iconUrl": "https://raw.githubusercontent.com/manga-happiness/keiyoushi-extension-source/repo/icon/eu.kanade.tachiyomi.extension.all.mangahappiness.png",
+          "jarUrl": "https://github.com/manga-happiness/keiyoushi-extension-source/releases/download/v1.6.1/tachiyomi-all.mangahappiness-v1.6.1.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106001",
+        "versionName": "1.6.1",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "1883543231580039803",
+            "name": "Manga Happiness",
+            "language": "all",
+            "homeUrl": "http://127.0.0.1:8080",
+            "mirrorUrls": []
+          }
+        ]
+      }
+    ]
+  }
+}
