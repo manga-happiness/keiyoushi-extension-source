@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Adapted from Keiyoushi extensions-source, .gitattributes, f8f1cfa97451f0920ede37d9c9e092fc859abe65; Keiyoushi/Tachiyomi contributors.
+# Changes: none, copied as is.
+/gradlew linguist-generated
+/gradlew.bat linguist-generated
+
+* text=auto eol=lf
+*.bat text eol=crlf

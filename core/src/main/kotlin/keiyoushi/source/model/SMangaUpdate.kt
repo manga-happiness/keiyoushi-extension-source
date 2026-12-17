@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from Keiyoushi extensions-source, core/src/main/kotlin/keiyoushi/source/model/SMangaUpdate.kt, f8f1cfa97451f0920ede37d9c9e092fc859abe65; Keiyoushi/Tachiyomi contributors.
+// Changes: none, copied as is.
+package keiyoushi.source.model
+
+/**
+ * Updated details and chapters of a manga, returned by [KeiSource.getMangaUpdate].
+ *
+ * Mirrors the callback-based `SMangaUpdate` of extensions-lib 1.7. Apps with tachiyomix 1.7 run [manga] and
+ * [chapters] themselves, only the ones they need; on older apps [KeiSource] runs both concurrently.
+ *
+ * @property manga Returns the manga's details.
+ * @property chapters Returns the manga's chapters.
+ */
+class SMangaUpdate(
+    val manga: suspend () -> SManga,
+    val chapters: suspend () -> List<SChapter>,
+) {
+    constructor(manga: SManga, chapters: List<SChapter>) : this({ manga }, { chapters })
+    constructor(manga: SManga, chapters: suspend () -> List<SChapter>) : this({ manga }, chapters)
+}

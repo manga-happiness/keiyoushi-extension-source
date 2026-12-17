@@ -1,0 +1,28 @@
+# Licensing of the files adapted from Keiyoushi whose formats have no comments.
+# Every other adapted file carries its SPDX header inline.
+version = 1
+
+# Adapted from Keiyoushi extensions-source, same paths, f8f1cfa97451f0920ede37d9c9e092fc859abe65; Keiyoushi/Tachiyomi contributors.
+# Changes: none, copied as is.
+[[annotations]]
+path = [
+    "core/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "core/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "core/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "core/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "core/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "core/src/test/resources/firestore/document.json",
+    "core/src/test/resources/firestore/listen_backchannel.txt",
+    "core/src/test/resources/reactflight/collections.txt",
+    "core/src/test/resources/reactflight/largetext.txt",
+    "core/src/test/resources/reactflight/lazyrefs.txt",
+    "core/src/test/resources/reactflight/markers.txt",
+    "core/src/test/resources/reactflight/pathrefs.txt",
+    "core/src/test/resources/reactflight/promises.txt",
+    "core/src/test/rsc-capture/package.json",
+    "core/translations/strings.json",
+    "gradle/wrapper/gradle-wrapper.jar",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Keiyoushi/Tachiyomi contributors"
+SPDX-License-Identifier = "Apache-2.0"

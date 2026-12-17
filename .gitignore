@@ -1,0 +1,17 @@
+# Build outputs and local machine state.
+build/
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.iml
+__pycache__/
+# The signing key and its passwords never enter Git.
+signingkey.jks
+*.jks
+*.keystore
+# Planning artifacts and their agent skills stay on the maintainer's disk.
+openspec/
+.agents/skills/openspec-*/
+.agents/skills/.openspec-target
+.claude/skills/openspec-*

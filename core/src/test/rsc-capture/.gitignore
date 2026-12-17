@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Adapted from Keiyoushi extensions-source, core/src/test/rsc-capture/.gitignore, f8f1cfa97451f0920ede37d9c9e092fc859abe65; Keiyoushi/Tachiyomi contributors.
+# Changes: none, copied as is.
+node_modules/
+package-lock.json
