@@ -7,7 +7,7 @@ plugins {
 keiyoushi {
     name = "Manga Happiness"
     // Raise it for every change to what the extension ships; publication refuses a changed build under the same code
-    versionCode = 1
+    versionCode = 2
     // A server library may hold NSFW works
     contentWarning = ContentWarning.MIXED
 
@@ -40,7 +40,7 @@ abstract class LicenseAssets : DefaultTask() {
 }
 
 val licenseAssets = tasks.register<LicenseAssets>("licenseAssets") {
-    licenses.from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"), rootProject.file("LICENSES/Apache-2.0.txt"))
+    licenses.from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"), rootProject.file("LICENSES/Apache-2.0.txt"), rootProject.file("LICENSES/Lucide-ISC.txt"))
 }
 
 androidComponents {

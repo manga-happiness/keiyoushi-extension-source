@@ -47,8 +47,7 @@ infrastructure is adapted from Keiyoushi extensions-source at the revision in
 - Moving to another Keiyoushi revision is a change of its own: it updates
   `upstream.properties`, the copied files and their headers, and `THIRD_PARTY_NOTICES.md`.
 - Original code is MIT (`LICENSE`); never relabel adapted code as MIT only. The APK
-  and every release carry `LICENSE`, `THIRD_PARTY_NOTICES.md` and
-  `LICENSES/Apache-2.0.txt`.
+  and every release carry `LICENSE`, `THIRD_PARTY_NOTICES.md` and the license texts it cites in `LICENSES/`.
 
 ## Publication
 

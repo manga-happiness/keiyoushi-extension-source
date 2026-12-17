@@ -96,7 +96,7 @@ jobs:
           echo "Release ${{ steps.plan.outputs.tag }} would hold:"
           find "$APK_DIR" -name '*.apk'
           find "$JAR_DIR" -name '*.jar'
-          echo "LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt"
+          echo "LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt LICENSES/Lucide-ISC.txt"
           ls -l store
           if [ -f store/index.json ]; then cat store/index.json; fi
 
@@ -110,7 +110,7 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Manga Happiness $TAG" --notes "Manga Happiness extension $TAG for Komikku and Mihon." \
             "$(find "$APK_DIR" -name '*.apk')" "$(find "$JAR_DIR" -name '*.jar')" \
-            LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt
+            LICENSE THIRD_PARTY_NOTICES.md LICENSES/Apache-2.0.txt LICENSES/Lucide-ISC.txt
 
       - name: Publish the store
         if: steps.plan.outputs.action == 'publish' && env.DRY_RUN == 'false'

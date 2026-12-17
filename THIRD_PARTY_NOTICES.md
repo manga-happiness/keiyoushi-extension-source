@@ -22,3 +22,10 @@ bundles.
   extension index format and publication script. Each adapted file names its
   upstream path, the reference above and its modifications in its SPDX header,
   or in `REUSE.toml` when its format has no comments.
+
+## Lucide
+
+- Upstream: https://github.com/lucide-icons/lucide
+- Use: the extension icon (`src/all/mangahappiness/res/mipmap-*/ic_launcher.png`) is the Manga Happiness logo,
+  which draws Lucide's `library-big` icon.
+- Terms: ISC License; the license text is in `LICENSES/Lucide-ISC.txt`.
